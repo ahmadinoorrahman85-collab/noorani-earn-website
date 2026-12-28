@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Noorani Earn — ټاسکونه وکړه، پواینټونه وګټه</title>
+<meta name="description" content="Noorani Earn Android app: do tasks, send a screenshot as proof, earn points. 1 point = 1 AFN. Invite friends with code NE-NAAD77 and earn 3 AFN per friend." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#06182e; --navy2:#0a2440; --card:#0d2a47; --card2:#102f4e;
+    --teal:#00c9a7; --teal2:#00a98c; --gold:#ffc93c; --gold2:#f5a623;
+    --ink:#f2f7fc; --muted:#a9c0d6; --line:rgba(255,255,255,.09);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(0,201,167,.20), transparent 60%),
+      radial-gradient(800px 500px at 5% 0%, rgba(255,201,60,.12), transparent 55%),
+      linear-gradient(180deg,#071a30 0%, var(--navy) 45%, #04101f 100%);
+    color:var(--ink); line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  a{color:inherit}
+  button{font-family:inherit}
+
+  /* language bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0 6px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem;letter-spacing:.2px}
+  .brand .crown{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;
+    background:linear-gradient(145deg,rgba(255,201,60,.25),rgba(255,201,60,.06));border:1px solid rgba(255,201,60,.45)}
+  .langs{display:flex;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:5px}
+  .langs button{min-height:40px;min-width:64px;padding:6px 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);
+    font-size:.98rem;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+  .langs button[aria-pressed="true"]{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#03231c}
+  .langs button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding:44px 0 30px}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,201,60,.5);color:var(--gold);
+    border-radius:999px;padding:4px 14px;font-weight:800;font-size:.9rem;background:rgba(255,201,60,.08)}
+  h1{font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.15;margin:16px 0 4px;font-weight:900}
+  h1 .gold{color:var(--gold)}
+  .tagline{font-size:clamp(1.25rem,3.4vw,1.7rem);font-weight:800;color:var(--teal);margin:0 0 12px}
+  .sub{color:var(--muted);font-size:1.08rem;margin:0 0 26px;max-width:34rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:900;
+    border-radius:16px;padding:16px 30px;font-size:1.15rem;min-height:58px;transition:transform .15s,box-shadow .15s}
+  .btn-download{background:linear-gradient(135deg,#12dcb8,var(--teal2));color:#03231c;
+    box-shadow:0 14px 34px rgba(0,201,167,.32)}
+  .btn-download:hover{transform:translateY(-2px)}
+  .dl-note{color:var(--muted);font-size:.95rem;margin:12px 2px 0}
+  .dl-note b{color:var(--ink)}
+  .hero-points{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .chip{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 16px;font-weight:700;font-size:.95rem}
+  .chip .star{color:var(--gold)}
+
+  .phone-col{display:flex;justify-content:center}
+  .phone{width:min(300px,78vw);border-radius:38px;padding:11px;position:relative;
+    background:linear-gradient(160deg,#1b3a5c,#081c33);border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 34px 70px rgba(0,0,0,.55), 0 0 0 6px rgba(0,201,167,.06)}
+  .phone::after{content:"";position:absolute;top:20px;inset-inline-start:50%;transform:translateX(50%);
+    width:86px;height:20px;border-radius:999px;background:#04101f}
+  [dir="ltr"] .phone::after{transform:translateX(-50%)}
+  .screen{border-radius:29px;overflow:hidden;background:linear-gradient(180deg,#0a2242,#071a30 70%,#0a2a2e);
+    padding:34px 18px 16px;text-align:start;line-height:1.55}
+  .screen .app-name{font-weight:900;font-size:1.35rem;display:flex;align-items:center;gap:8px}
+  .screen .welcome{color:var(--muted);font-weight:700;margin:2px 0 16px}
+  .screen .balance{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:20px;padding:18px}
+  .screen .pts{color:var(--gold);font-weight:900;font-size:1.9rem;line-height:1.3}
+  .screen .balance p{margin:4px 0;color:#d7e6f2;font-size:.95rem}
+  .screen .taskbox{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-top:14px;font-weight:700;font-size:.97rem}
+  .screen .taskbox p{margin:3px 0}
+  .screen .taskbtn{margin-top:16px;background:linear-gradient(135deg,#12dcb8,var(--teal2));color:#03231c;
+    text-align:center;font-weight:900;border-radius:16px;padding:14px;font-size:1.05rem}
+  .screen .warn{color:var(--gold);font-size:.85rem;margin:16px 2px 0;line-height:1.6}
+  .screen .tabbar{display:flex;justify-content:space-between;gap:6px;margin-top:20px;
+    border-top:1px solid var(--line);padding-top:12px;font-size:.82rem;font-weight:700;color:var(--muted)}
+  .screen .tabbar .on{background:linear-gradient(135deg,#12dcb8,var(--teal2));color:#03231c;border-radius:12px;padding:6px 14px}
+  .screen .tabbar span{padding:6px 8px}
+
+  section{padding:30px 0}
+  h2{font-size:clamp(1.6rem,4.5vw,2.2rem);font-weight:900;margin:0 0 8px}
+  .lead{color:var(--muted);margin:0 0 24px}
+
+  /* rate */
+  .rate{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .rate-card{border-radius:22px;padding:26px;border:1px solid rgba(255,201,60,.4);
+    background:linear-gradient(150deg,rgba(255,201,60,.14),rgba(255,201,60,.03) 60%),var(--card)}
+  .rate-card.teal{border-color:rgba(0,201,167,.45);
+    background:linear-gradient(150deg,rgba(0,201,167,.16),rgba(0,201,167,.03) 60%),var(--card)}
+  .rate-big{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:900;line-height:1.4}
+  .rate-big .gold{color:var(--gold)} .rate-big .tealc{color:var(--teal)}
+  .rate-card p{color:var(--muted);margin:6px 0 0}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px;position:relative}
+  .step .num{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:1.25rem;
+    background:linear-gradient(135deg,var(--teal),var(--teal2));color:#03231c;margin-bottom:14px}
+  .step:nth-child(even) .num{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#3a2700}
+  .step h3{margin:0 0 6px;font-size:1.12rem;font-weight:800}
+  .step p{margin:0;color:var(--muted);font-size:.99rem}
+
+  /* features */
+  .features{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;list-style:none;margin:0;padding:0}
+  .features li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.035);
+    border:1px solid var(--line);border-radius:18px;padding:18px 20px;font-weight:700}
+  .features .ic{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(0,201,167,.14);border:1px solid rgba(0,201,167,.4)}
+  .features small{display:block;color:var(--muted);font-weight:500}
+
+  /* invite */
+  .invite{border-radius:26px;padding:34px 30px;text-align:center;
+    border:1px solid rgba(255,201,60,.5);
+    background:linear-gradient(155deg,rgba(255,201,60,.15),rgba(0,201,167,.08) 65%,rgba(255,201,60,.03)),var(--card)}
+  .invite h2{margin-bottom:10px}
+  .invite .invite-p{color:#d7e6f2;font-size:1.12rem;max-width:42rem;margin:0 auto}
+  .invite-code-label{color:var(--muted);font-weight:800;margin:24px 0 8px}
+  .invite-code-row{display:flex;gap:12px;justify-content:center;align-items:stretch;flex-wrap:wrap}
+  .code-box{direction:ltr;unicode-bidi:embed;display:flex;align-items:center;justify-content:center;
+    font-size:clamp(1.5rem,6vw,2.1rem);font-weight:900;letter-spacing:3px;color:var(--gold);
+    background:rgba(4,16,31,.55);border:2px dashed rgba(255,201,60,.6);border-radius:16px;padding:10px 28px;min-height:58px}
+  .btn-copy{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#3a2700;border:0;cursor:pointer;
+    box-shadow:0 14px 32px rgba(255,201,60,.25);font-size:1.05rem;padding:14px 26px}
+  .btn-copy:hover{transform:translateY(-2px)}
+  .invite-enter{color:var(--muted);margin:18px auto 0;max-width:38rem}
+  .invite-enter b{color:var(--ink)}
+
+  /* advertise */
+  .advertise{border-radius:26px;padding:34px 30px;text-align:center;
+    border:1px solid rgba(37,211,102,.45);
+    background:linear-gradient(155deg,rgba(37,211,102,.15),rgba(37,211,102,.03) 60%),var(--card)}
+  .advertise h2{margin-bottom:10px}
+  .advertise p{color:#d7e6f2;font-size:1.12rem;max-width:40rem;margin:0 auto 8px}
+  .wa-num{direction:ltr;unicode-bidi:embed;font-weight:900;color:#fff;letter-spacing:1px}
+  .btn-wa{background:linear-gradient(135deg,#2ee06f,#1da851);color:#04240f;margin-top:16px;
+    box-shadow:0 14px 32px rgba(37,211,102,.28)}
+  .btn-wa:hover{transform:translateY(-2px)}
+
+  .honest{display:flex;gap:14px;align-items:flex-start;border:1px solid rgba(255,201,60,.45);
+    background:rgba(255,201,60,.07);border-radius:18px;padding:18px 20px;color:#ffe9b0}
+  .honest svg{flex:0 0 auto;margin-top:4px}
+  .honest p{margin:0}
+
+  footer{border-top:1px solid var(--line);margin-top:26px;padding:28px 0 40px;text-align:center;color:var(--muted)}
+  footer .dev{font-weight:800;color:var(--ink)}
+  footer .btn{margin-bottom:20px}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:34px;padding-top:28px;text-align:center}
+    .sub{margin-inline:auto}
+    .hero-points{justify-content:center}
+    .steps{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    .rate,.features{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .btn{width:100%}
+    .langs button{min-width:56px;padding:6px 12px}
+    .advertise,.invite{padding:26px 18px}
+    .code-box{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="crown" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffc93c"><path d="M3 8.5 7.2 11 12 5l4.8 6L21 8.5 19.4 18H4.6L3 8.5Zm1.8 11h14.4v1.8H4.8V19.5Z"/></svg>
+      </span>
+      <span dir="ltr">Noorani Earn</span>
+    </div>
+    <nav class="langs" aria-label="Language / ژبه">
+      <button type="button" data-lang="ps" aria-pressed="true">پښتو</button>
+      <button type="button" data-lang="fa" aria-pressed="false">دري</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <span class="badge" data-i18n="badge">نسخه v1.2 • Android اپ</span>
+        <h1 dir="ltr">Noorani <span class="gold">Earn</span></h1>
+        <p class="tagline" data-i18n="tagline">ټاسکونه وکړه، پواینټونه وګټه</p>
+        <p class="sub" data-i18n="sub">هر ټاسک وکړه، سکرین‌شاټ د ثبوت لپاره ولېږه، او چې اډمین یې ومني، پواینټونه دې په اکاونټ کې زیاتېږي.</p>
+        <a class="btn btn-download" href="https://muse.ai/files/1485459047986072/1729718315536467/hq0yhxp01gjzl3kd6muo3rvg/Noorani-Earn-v1.2.apk">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+          <span data-i18n="download">اپ ډاونلوډ کړه (APK)</span>
+        </a>
+        <p class="dl-note" data-i18n-html="dlnote"><b>Android 8+</b> • شاوخوا <b>105 KB</b> • لینک د ۲۰۲۶ کال د ډسمبر تر ۳۰ پورې کار کوي</p>
+        <div class="hero-points">
+          <span class="chip"><span class="star">★</span> <span data-i18n="chip1">۱ پواینټ = ۱ افغانۍ</span></span>
+          <span class="chip" data-i18n="chip2">پښتو • دري • English</span>
+          <span class="chip" data-i18n="chip3">سکرین‌شاټ ثبوت</span>
+          <span class="chip"><span class="star">★</span> <span data-i18n="chip4">ملګری دعوت کړه = ۳ افغانۍ</span></span>
+        </div>
+      </div>
+      <div class="phone-col">
+        <div class="phone" dir="ltr" aria-hidden="true">
+          <div class="screen">
+            <div class="app-name">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffc93c"><path d="M3 8.5 7.2 11 12 5l4.8 6L21 8.5 19.4 18H4.6L3 8.5Zm1.8 11h14.4v1.8H4.8V19.5Z"/></svg>
+              Noorani Earn
+            </div>
+            <p class="welcome">Do tasks, earn points</p>
+            <div class="balance">
+              <div class="pts">★ 0 Points</div>
+              <p>Balance: 0 AFN</p>
+              <p>Rate: <b>1 point = 1 AFN</b></p>
+              <p>Minimum withdrawal: 100 AFN</p>
+            </div>
+            <div class="taskbox">
+              <p>✓ Tasks</p>
+              <p>◷ Send a screenshot as proof</p>
+            </div>
+            <div class="taskbtn">✓ Tasks</div>
+            <p class="warn">⚠ Points have value only if the admin pays. Income is not guaranteed.</p>
+            <div class="tabbar">
+              <span class="on">Home</span><span>Tasks</span><span>Wallet</span><span>Profile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RATE -->
+    <section aria-labelledby="rate-h">
+      <h2 id="rate-h" data-i18n="rateH">د پواینټونو نرخ</h2>
+      <p class="lead" data-i18n="rateLead">نرخ روښانه دی، پټ څه نشته.</p>
+      <div class="rate">
+        <div class="rate-card">
+          <div class="rate-big" data-i18n-html="rateBig">۱ پواینټ <span class="gold">= ۱ افغانۍ</span></div>
+          <p data-i18n="rateP">هر منل شوی ټاسک ستا په بیلانس کې پواینټونه زیاتوي.</p>
+        </div>
+        <div class="rate-card teal">
+          <div class="rate-big" data-i18n-html="minBig">لږ تر لږه ایستل <span class="tealc">۱۰۰ افغانۍ</span></div>
+          <p data-i18n="minP">چې بیلانس دې ۱۰۰ افغانیو ته ورسېد، له والټ څخه د ایستلو غوښتنه ولېږه.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section aria-labelledby="how-h">
+      <h2 id="how-h" data-i18n="howH">څنګه کار کوي؟</h2>
+      <p class="lead" data-i18n="howLead">څلور اسانه ګامونه دي.</p>
+      <div class="steps">
+        <article class="step">
+          <div class="num">۱</div>
+          <h3 data-i18n="s1h">اکاونټ جوړ کړه</h3>
+          <p data-i18n="s1p">په اپ کې په خپل ایمیل اکاونټ جوړ کړه او ننوځه.</p>
+        </article>
+        <article class="step">
+          <div class="num">۲</div>
+          <h3 data-i18n="s2h">ټاسک وکړه</h3>
+          <p data-i18n="s2p">له ټاسکونو څخه یو وټاکه، لینک یې خلاص کړه او کار یې وکړه.</p>
+        </article>
+        <article class="step">
+          <div class="num">۳</div>
+          <h3 data-i18n="s3h">سکرین‌شاټ ولېږه</h3>
+          <p data-i18n="s3p">له بشپړ شوي کار څخه سکرین‌شاټ واخله او د ثبوت لپاره یې په اپ کې ولېږه.</p>
+        </article>
+        <article class="step">
+          <div class="num">۴</div>
+          <h3 data-i18n="s4h">پواینټونه او ایستل</h3>
+          <p data-i18n="s4p">اډمین ثبوت ګوري او مني یې، پواینټونه دې زیاتېږي. بیا له والټ څخه د پیسو ایستلو غوښتنه ولېږه.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section aria-labelledby="feat-h">
+      <h2 id="feat-h" data-i18n="featH">په اپ کې څه دي؟</h2>
+      <p class="lead" data-i18n="featLead">هر څه په یو اپ کې دي.</p>
+      <ul class="features">
+        <li>
+          <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00c9a7" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></span>
+          <span><span data-i18n="f1h">درې ژبې</span><small data-i18n="f1p">پښتو، دري او انګلیسي — کومه چې دې خوښه وي.</small></span>
+        </li>
+        <li>
+          <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00c9a7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>
+          <span><span data-i18n="f2h">ټاسکونه او پواینټونه</span><small data-i18n="f2p">ټاسکونه وګوره، ثبوت ولېږه او خپل پواینټونه وڅاره.</small></span>
+        </li>
+        <li>
+          <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00c9a7" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7 10 4h4l1.5 3"/></svg></span>
+          <span><span data-i18n="f3h">سکرین‌شاټ ثبوت</span><small data-i18n="f3p">د هر ټاسک لپاره سکرین‌شاټ د ثبوت په توګه لېږل کېږي.</small></span>
+        </li>
+        <li>
+          <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00c9a7" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16.5 15h.01"/></svg></span>
+          <span><span data-i18n="f4h">والټ او ایستل</span><small data-i18n="f4p">بیلانس دې په والټ کې ښکاري او د ایستلو غوښتنه ترې لېږل کېږي.</small></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- INVITE -->
+    <section aria-labelledby="invite-h">
+      <div class="invite">
+        <h2 id="invite-h" data-i18n="inviteH">ملګري دعوت کړه، ۳ افغانۍ وګټه</h2>
+        <p class="invite-p" data-i18n="inviteP">خپل ملګري دعوت کړه. چې ملګری دې په دې کوډ اکاونټ جوړ کړي او اډمین یې ومني، تاته به ۳ افغانۍ (۳ پواینټه) درکړل شي.</p>
+        <p class="invite-code-label" data-i18n="inviteCodeLabel">د دعوت کوډ</p>
+        <div class="invite-code-row">
+          <div class="code-box" id="invite-code">NE-NAAD77</div>
+          <button type="button" class="btn btn-copy" id="copy-code-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-i18n="copyCode">کوډ کاپي کړه</span>
+          </button>
+        </div>
+        <p class="invite-enter" data-i18n-html="inviteEnter">نوی کس دې د اکاونټ جوړولو پر وخت دا کوډ ولیکي: <b dir="ltr">NE-NAAD77</b></p>
+      </div>
+    </section>
+
+    <!-- ADVERTISE -->
+    <section aria-labelledby="ad-h">
+      <div class="advertise">
+        <h2 id="ad-h" data-i18n="adH">خپل چینل ورزیات کړه</h2>
+        <p data-i18n-html="adP">که غواړې خپل ټیلیګرام، واټساپ یا بل چینل په دې ټاسکونو کې ورزیات کړې، په دې واټساپ شمېره اړیکه ونیسه: <span class="wa-num">0786611996</span></p>
+        <a class="btn btn-wa" href="https://wa.me/93786611996" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+          <span data-i18n="adBtn">په واټساپ اړیکه ونیسه</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- HONEST NOTE -->
+    <section aria-label="Note">
+      <div class="honest">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffc93c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Zm0 7v4m0 3.5h.01"/></svg>
+        <p data-i18n="honest">پواینټونه یوازې هغه وخت ارزښت لري چې اډمین پیسې ورکړي. هره غوښتنه اډمین ګوري او مني یې. عاید تضمین نه دی.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="btn btn-download" href="https://muse.ai/files/1485459047986072/1729718315536467/hq0yhxp01gjzl3kd6muo3rvg/Noorani-Earn-v1.2.apk">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+      <span data-i18n="download">اپ ډاونلوډ کړه (APK)</span>
+    </a>
+    <p class="dev" data-i18n="dev">جوړوونکی: Abidullah Noorani</p>
+    <p dir="ltr">Noorani Earn v1.2 • Android</p>
+  </footer>
+</div>
+
+<script>
+var I18N = {
+  ps: {
+    dir:"rtl", title:"Noorani Earn — ټاسکونه وکړه، پواینټونه وګټه",
+    badge:"نسخه v1.2 • Android اپ",
+    tagline:"ټاسکونه وکړه، پواینټونه وګټه",
+    sub:"هر ټاسک وکړه، سکرین‌شاټ د ثبوت لپاره ولېږه، او چې اډمین یې ومني، پواینټونه دې په اکاونټ کې زیاتېږي.",
+    download:"اپ ډاونلوډ کړه (APK)",
+    dlnote:"<b>Android 8+</b> • شاوخوا <b>105 KB</b> • لینک د ۲۰۲۶ کال د ډسمبر تر ۳۰ پورې کار کوي",
+    chip1:"۱ پواینټ = ۱ افغانۍ", chip2:"پښتو • دري • English", chip3:"سکرین‌شاټ ثبوت", chip4:"ملګری دعوت کړه = ۳ افغانۍ",
+    rateH:"د پواینټونو نرخ", rateLead:"نرخ روښانه دی، پټ څه نشته.",
+    rateBig:"۱ پواینټ <span class=\"gold\">= ۱ افغانۍ</span>",
+    rateP:"هر منل شوی ټاسک ستا په بیلانس کې پواینټونه زیاتوي.",
+    minBig:"لږ تر لږه ایستل <span class=\"tealc\">۱۰۰ افغانۍ</span>",
+    minP:"چې بیلانس دې ۱۰۰ افغانیو ته ورسېد، له والټ څخه د ایستلو غوښتنه ولېږه.",
+    howH:"څنګه کار کوي؟", howLead:"څلور اسانه ګامونه دي.",
+    s1h:"اکاونټ جوړ کړه", s1p:"په اپ کې په خپل ایمیل اکاونټ جوړ کړه او ننوځه.",
+    s2h:"ټاسک وکړه", s2p:"له ټاسکونو څخه یو وټاکه، لینک یې خلاص کړه او کار یې وکړه.",
+    s3h:"سکرین‌شاټ ولېږه", s3p:"له بشپړ شوي کار څخه سکرین‌شاټ واخله او د ثبوت لپاره یې په اپ کې ولېږه.",
+    s4h:"پواینټونه او ایستل", s4p:"اډمین ثبوت ګوري او مني یې، پواینټونه دې زیاتېږي. بیا له والټ څخه د پیسو ایستلو غوښتنه ولېږه.",
+    featH:"په اپ کې څه دي؟", featLead:"هر څه په یو اپ کې دي.",
+    f1h:"درې ژبې", f1p:"پښتو، دري او انګلیسي — کومه چې دې خوښه وي.",
+    f2h:"ټاسکونه او پواینټونه", f2p:"ټاسکونه وګوره، ثبوت ولېږه او خپل پواینټونه وڅاره.",
+    f3h:"سکرین‌شاټ ثبوت", f3p:"د هر ټاسک لپاره سکرین‌شاټ د ثبوت په توګه لېږل کېږي.",
+    f4h:"والټ او ایستل", f4p:"بیلانس دې په والټ کې ښکاري او د ایستلو غوښتنه ترې لېږل کېږي.",
+    inviteH:"ملګري دعوت کړه، ۳ افغانۍ وګټه",
+    inviteP:"خپل ملګري دعوت کړه. چې ملګری دې په دې کوډ اکاونټ جوړ کړي او اډمین یې ومني، تاته به ۳ افغانۍ (۳ پواینټه) درکړل شي.",
+    inviteCodeLabel:"د دعوت کوډ",
+    inviteEnter:"نوی کس دې د اکاونټ جوړولو پر وخت دا کوډ ولیکي: <b dir=\"ltr\">NE-NAAD77</b>",
+    copyCode:"کوډ کاپي کړه", copied:"کاپي شو ✓",
+    adH:"خپل چینل ورزیات کړه",
+    adP:"که غواړې خپل ټیلیګرام، واټساپ یا بل چینل په دې ټاسکونو کې ورزیات کړې، په دې واټساپ شمېره اړیکه ونیسه: <span class=\"wa-num\">0786611996</span>",
+    adBtn:"په واټساپ اړیکه ونیسه",
+    honest:"پواینټونه یوازې هغه وخت ارزښت لري چې اډمین پیسې ورکړي. هره غوښتنه اډمین ګوري او مني یې. عاید تضمین نه دی.",
+    dev:"جوړوونکی: Abidullah Noorani",
+    nums:["۱","۲","۳","۴"]
+  },
+  fa: {
+    dir:"rtl", title:"Noorani Earn — کارها را انجام بده، امتیاز بگیر",
+    badge:"نسخه v1.2 • اپ Android",
+    tagline:"کارها را انجام بده، امتیاز بگیر",
+    sub:"هر کار را انجام بده، اسکرین‌شات را برای ثبوت بفرست، و وقتی ادمین تأیید کرد، امتیازهایت در حسابت زیاد می‌شود.",
+    download:"دانلود اپ (APK)",
+    dlnote:"<b>Android 8+</b> • حدود <b>105 KB</b> • لینک تا ۳۰ دسامبر ۲۰۲۶ کار می‌کند",
+    chip1:"۱ امتیاز = ۱ افغانی", chip2:"پښتو • دري • English", chip3:"ثبوت با اسکرین‌شات", chip4:"دعوت دوست = ۳ افغانی",
+    rateH:"نرخ امتیازها", rateLead:"نرخ روشن است، چیزی پنهان نیست.",
+    rateBig:"۱ امتیاز <span class=\"gold\">= ۱ افغانی</span>",
+    rateP:"هر کار تأییدشده امتیازهایت را در موجودی‌ات زیاد می‌کند.",
+    minBig:"حداقل برداشت <span class=\"tealc\">۱۰۰ افغانی</span>",
+    minP:"وقتی موجودی‌ات به ۱۰۰ افغانی رسید، از کیف پول درخواست برداشت بفرست.",
+    howH:"چطور کار می‌کند؟", howLead:"چهار قدم آسان است.",
+    s1h:"حساب بساز", s1p:"در اپ با ایمیلت حساب بساز و وارد شو.",
+    s2h:"کار را انجام بده", s2p:"از کارها یکی را انتخاب کن، لینکش را باز کن و انجامش بده.",
+    s3h:"اسکرین‌شات بفرست", s3p:"از کار انجام‌شده اسکرین‌شات بگیر و برای ثبوت در اپ بفرست.",
+    s4h:"امتیاز و برداشت", s4p:"ادمین ثبوت را بررسی و تأیید می‌کند، امتیازهایت زیاد می‌شود. بعد از کیف پول درخواست برداشت پول بفرست.",
+    featH:"در اپ چه است؟", featLead:"همه چیز در یک اپ است.",
+    f1h:"سه زبان", f1p:"پشتو، دری و انگلیسی — هر کدام را که خواستی.",
+    f2h:"کارها و امتیازها", f2p:"کارها را ببین، ثبوت بفرست و امتیازهایت را دنبال کن.",
+    f3h:"ثبوت با اسکرین‌شات", f3p:"برای هر کار، اسکرین‌شات به‌عنوان ثبوت فرستاده می‌شود.",
+    f4h:"کیف پول و برداشت", f4p:"موجودی‌ات در کیف پول دیده می‌شود و درخواست برداشت از آنجا فرستاده می‌شود.",
+    inviteH:"دوستان را دعوت کن، ۳ افغانی بگیر",
+    inviteP:"دوستانت را دعوت کن. وقتی دوستت با این کد حساب بسازد و ادمین تأیید کند، ۳ افغانی (۳ امتیاز) به تو داده می‌شود.",
+    inviteCodeLabel:"کد دعوت",
+    inviteEnter:"کاربر جدید هنگام ساختن حساب این کد را وارد کند: <b dir=\"ltr\">NE-NAAD77</b>",
+    copyCode:"کپی کردن کد", copied:"کپی شد ✓",
+    adH:"کانال خود را اضافه کن",
+    adP:"اگر می‌خواهی تلگرام، واتساپ یا کانال دیگرت را به این کارها اضافه کنی، به این شماره واتساپ تماس بگیر: <span class=\"wa-num\">0786611996</span>",
+    adBtn:"تماس در واتساپ",
+    honest:"امتیازها فقط وقتی ارزش دارند که ادمین پول بدهد. هر درخواست را ادمین بررسی و تأیید می‌کند. درآمد تضمین نیست.",
+    dev:"سازنده: Abidullah Noorani",
+    nums:["۱","۲","۳","۴"]
+  },
+  en: {
+    dir:"ltr", title:"Noorani Earn — Do tasks, earn points",
+    badge:"Version v1.2 • Android app",
+    tagline:"Do tasks, earn points",
+    sub:"Do a task, send a screenshot as proof, and when the admin approves it, the points are added to your account.",
+    download:"Download the app (APK)",
+    dlnote:"<b>Android 8+</b> • about <b>105 KB</b> • link valid until 30 December 2026",
+    chip1:"1 point = 1 AFN", chip2:"پښتو • دري • English", chip3:"Screenshot proof", chip4:"Invite a friend = 3 AFN",
+    rateH:"Points rate", rateLead:"The rate is clear — nothing hidden.",
+    rateBig:"1 point <span class=\"gold\">= 1 AFN</span>",
+    rateP:"Every approved task adds points to your balance.",
+    minBig:"Minimum withdrawal <span class=\"tealc\">100 AFN</span>",
+    minP:"When your balance reaches 100 AFN, send a withdrawal request from the Wallet.",
+    howH:"How it works", howLead:"Four easy steps.",
+    s1h:"Create an account", s1p:"Create an account in the app with your email and log in.",
+    s2h:"Do a task", s2p:"Pick a task, open its link, and do it.",
+    s3h:"Send a screenshot", s3p:"Take a screenshot of the finished work and send it in the app as proof.",
+    s4h:"Points & withdrawal", s4p:"The admin reviews and approves your proof and your points increase. Then send a withdrawal request from the Wallet.",
+    featH:"What's in the app?", featLead:"Everything in one app.",
+    f1h:"Three languages", f1p:"Pashto, Dari and English — whichever you prefer.",
+    f2h:"Tasks & points", f2p:"Browse tasks, submit proof, and track your points.",
+    f3h:"Screenshot proof", f3p:"A screenshot is sent as proof for every task.",
+    f4h:"Wallet & withdrawal", f4p:"Your balance shows in the Wallet, and withdrawal requests are sent from there.",
+    inviteH:"Invite friends, earn 3 AFN",
+    inviteP:"Invite your friends. When a friend creates an account with this code and the admin approves it, you get 3 AFN (3 points).",
+    inviteCodeLabel:"Invite code",
+    inviteEnter:"New users: enter this code when creating your account: <b dir=\"ltr\">NE-NAAD77</b>",
+    copyCode:"Copy code", copied:"Copied \u2713",
+    adH:"Add your channel",
+    adP:"If you want to add your Telegram, WhatsApp or other channel to these tasks, contact us on this WhatsApp number: <span class=\"wa-num\">0786611996</span>",
+    adBtn:"Contact on WhatsApp",
+    honest:"Points have value only if the admin pays. Every request is reviewed and approved by the admin. Income is not guaranteed.",
+    dev:"Developer: Abidullah Noorani",
+    nums:["1","2","3","4"]
+  }
+};
+
+var currentLang = "ps";
+function setLang(code){
+  currentLang = I18N[code] ? code : "ps";
+  var t = I18N[currentLang];
+  document.documentElement.lang = code;
+  document.documentElement.dir = t.dir;
+  document.title = t.title;
+  var nodes = document.querySelectorAll("[data-i18n]");
+  for (var i=0;i<nodes.length;i++){
+    var k = nodes[i].getAttribute("data-i18n");
+    if (t[k] != null) nodes[i].textContent = t[k];
+  }
+  var htmlNodes = document.querySelectorAll("[data-i18n-html]");
+  for (var j=0;j<htmlNodes.length;j++){
+    var hk = htmlNodes[j].getAttribute("data-i18n-html");
+    if (t[hk] != null) htmlNodes[j].innerHTML = t[hk];
+  }
+  var nums = document.querySelectorAll(".step .num");
+  for (var n=0;n<nums.length;n++){ if (t.nums[n]) nums[n].textContent = t.nums[n]; }
+  var btns = document.querySelectorAll(".langs button");
+  for (var b=0;b<btns.length;b++){
+    btns[b].setAttribute("aria-pressed", btns[b].getAttribute("data-lang") === code ? "true" : "false");
+  }
+}
+var langBtns = document.querySelectorAll(".langs button");
+for (var i=0;i<langBtns.length;i++){
+  (function(btn){
+    btn.addEventListener("click", function(){ setLang(btn.getAttribute("data-lang")); });
+  })(langBtns[i]);
+}
+
+var copyBtn = document.getElementById("copy-code-btn");
+if (copyBtn) {
+  copyBtn.addEventListener("click", function(){
+    var code = document.getElementById("invite-code").textContent.trim();
+    function done(){
+      var label = copyBtn.querySelector("[data-i18n]");
+      if (label) label.textContent = I18N[currentLang].copied;
+      setTimeout(function(){
+        if (label) label.textContent = I18N[currentLang].copyCode;
+      }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, function(){ fallbackCopy(); });
+    } else {
+      fallbackCopy();
+    }
+    function fallbackCopy(){
+      var ta = document.createElement("textarea");
+      ta.value = code;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+}
+</script>
+</body>
+</html>
